@@ -1,0 +1,27 @@
+{
+  "name": "fnirsi-fnac28-monitor",
+  "version": "1.0.0",
+  "description": "Monitor USB Power Meter FNIRSI FNAC-28",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux",
+    "build:windows": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.fnirsi.fnac28monitor",
+    "productName": "FNAC-28 Monitor",
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "mac": {
+      "target": ["dmg", "zip"]
+    }
+  }
+}
