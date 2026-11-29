@@ -9,6 +9,8 @@
 
 **FNAC-28 Monitor** es una aplicación de escritorio multiplataforma para monitorear en tiempo real el tester USB **FNIRSI FNAC-28** (y dispositivos compatibles con el protocolo `0483:003B`). Permite visualizar voltaje, corriente, potencia, temperatura, líneas D+/D-, protocolo de carga activo, acumulación de mAh/mWh, resistencia de cable y diagnóstico de circuitos de carga.
 
+![Screenshot](img/screen_capture.png)
+
 ---
 
 ## 🤝 Créditos y Desarrollo
