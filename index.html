@@ -3,35 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FNIRSI FNAC-28 Monitor</title>
+  <title data-i18n="app.title">FNIRSI FNAC-28 Monitor</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Módulo i18n (debe cargar ANTES que renderer.js) -->
+  <script src="i18n.js"></script>
 </head>
 <body>
   <div class="container">
     <!-- Barra de navegación -->
     <nav class="navbar">
       <div class="nav-brand">
-        <h1>🔌 FNAC-28 Monitor</h1>
+        <h1 data-i18n="nav.brand">🔌 FNAC-28 Monitor</h1>
       </div>
       <div class="nav-controls">
-        <button id="btn-conectar" class="btn btn-primary">Conectar</button>
-        <button id="btn-desconectar" class="btn btn-danger" disabled>Desconectar</button>
+        <!-- NUEVO: Selector de idioma -->
+        <div class="language-selector">
+          <label for="lang-select" data-i18n="nav.language.label">Idioma:</label>
+          <select id="lang-select">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="pt-BR">🇧🇷 Português (BR)</option>
+          </select>
+        </div>
+        <button id="btn-conectar" class="btn btn-primary" data-i18n="nav.connect">Conectar</button>
+        <button id="btn-desconectar" class="btn btn-danger" disabled data-i18n="nav.disconnect">Desconectar</button>
         <div class="estado" id="estado-dispositivo">
           <span class="status-dot"></span>
-          <span id="estado-texto">Desconectado</span>
+          <span id="estado-texto" data-i18n="nav.status.disconnected">Desconectado</span>
         </div>
       </div>
     </nav>
 
     <!-- Pestañas de vistas -->
     <div class="tabs">
-      <button class="tab-btn active" data-view="principal">Principal</button>
-      <button class="tab-btn" data-view="detallada">Detallada</button>
-      <button class="tab-btn" data-view="grafico">Gráfico</button>
-      <button class="tab-btn" data-view="resistencia">Resistencia Cable</button>
-      <button class="tab-btn" data-view="protocolos">Protocolos</button>
-      <button class="tab-btn" data-view="reparacion">Reparación</button>
+      <button class="tab-btn active" data-view="principal" data-i18n="tab.main">Principal</button>
+      <button class="tab-btn" data-view="detallada" data-i18n="tab.detailed">Detallada</button>
+      <button class="tab-btn" data-view="grafico" data-i18n="tab.chart">Gráfico</button>
+      <button class="tab-btn" data-view="resistencia" data-i18n="tab.resistance">Resistencia Cable</button>
+      <button class="tab-btn" data-view="protocolos" data-i18n="tab.protocols">Protocolos</button>
+      <button class="tab-btn" data-view="reparacion" data-i18n="tab.repair">Reparación</button>
     </div>
 
     <!-- Vista Principal -->
@@ -39,17 +50,17 @@
       <div class="cards-grid">
         <div class="card voltage">
           <div class="card-icon">⚡</div>
-          <div class="card-label">Voltaje</div>
+          <div class="card-label" data-i18n="main.voltage.label">Voltaje</div>
           <div class="card-value" id="voltage">0.0000 V</div>
         </div>
         <div class="card current">
           <div class="card-icon">🔌</div>
-          <div class="card-label">Corriente</div>
+          <div class="card-label" data-i18n="main.current.label">Corriente</div>
           <div class="card-value" id="current">0.0000 A</div>
         </div>
         <div class="card power">
           <div class="card-icon">💡</div>
-          <div class="card-label">Potencia</div>
+          <div class="card-label" data-i18n="main.power.label">Potencia</div>
           <div class="card-value" id="power">0.0000 W</div>
         </div>
       </div>
@@ -59,53 +70,53 @@
     <div class="view" id="view-detallada">
       <div class="detailed-grid">
         <div class="detail-card">
-          <h3>Mediciones Principales</h3>
+          <h3 data-i18n="detail.main.title">Mediciones Principales</h3>
           <div class="detail-row">
-            <span class="detail-label">Voltaje:</span>
+            <span class="detail-label" data-i18n="detail.main.voltage">Voltaje:</span>
             <span class="detail-value" id="det-voltage">0.0000 V</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Corriente:</span>
+            <span class="detail-label" data-i18n="detail.main.current">Corriente:</span>
             <span class="detail-value" id="det-current">0.0000 A</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Potencia:</span>
+            <span class="detail-label" data-i18n="detail.main.power">Potencia:</span>
             <span class="detail-value" id="det-power">0.0000 W</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Temperatura:</span>
+            <span class="detail-label" data-i18n="detail.main.temp">Temperatura:</span>
             <span class="detail-value" id="det-temp">0.0 °C</span>
           </div>
         </div>
 
         <div class="detail-card">
-          <h3>Líneas de Datos</h3>
+          <h3 data-i18n="detail.data.title">Líneas de Datos</h3>
           <div class="detail-row">
-            <span class="detail-label">D+:</span>
+            <span class="detail-label" data-i18n="detail.data.dp">D+:</span>
             <span class="detail-value" id="det-dp">0.000 V</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">D-:</span>
+            <span class="detail-label" data-i18n="detail.data.dn">D-:</span>
             <span class="detail-value" id="det-dn">0.000 V</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Protocolo:</span>
+            <span class="detail-label" data-i18n="detail.data.protocol">Protocolo:</span>
             <span class="detail-value protocolo" id="det-protocolo">-</span>
           </div>
         </div>
 
         <div class="detail-card">
-          <h3>Energía Acumulada</h3>
+          <h3 data-i18n="detail.energy.title">Energía Acumulada</h3>
           <div class="detail-row">
-            <span class="detail-label">Capacidad:</span>
+            <span class="detail-label" data-i18n="detail.energy.capacity">Capacidad:</span>
             <span class="detail-value" id="det-ah">0.00000 Ah</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Energía:</span>
+            <span class="detail-label" data-i18n="detail.energy.energy">Energía:</span>
             <span class="detail-value" id="det-wh">0.0000 Wh</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">Tiempo:</span>
+            <span class="detail-label" data-i18n="detail.energy.time">Tiempo:</span>
             <span class="detail-value" id="det-tiempo">00:00:00</span>
           </div>
         </div>
@@ -116,13 +127,13 @@
     <div class="view" id="view-grafico">
       <div class="chart-container">
         <div class="chart-controls">
-          <button class="btn btn-small" id="btn-pausar">⏸️ Pausar</button>
-          <button class="btn btn-small" id="btn-limpiar">🗑️ Limpiar</button>
+          <button class="btn btn-small" id="btn-pausar" data-i18n="chart.pause">⏸️ Pausar</button>
+          <button class="btn btn-small" id="btn-limpiar" data-i18n="chart.clear">🗑️ Limpiar</button>
           <select id="chart-tipo">
-            <option value="voltaje">Voltaje</option>
-            <option value="corriente">Corriente</option>
-            <option value="potencia">Potencia</option>
-            <option value="todos">Todos</option>
+            <option value="voltaje" data-i18n="chart.type.voltage">Voltaje</option>
+            <option value="corriente" data-i18n="chart.type.current">Corriente</option>
+            <option value="potencia" data-i18n="chart.type.power">Potencia</option>
+            <option value="todos" data-i18n="chart.type.all">Todos</option>
           </select>
         </div>
         <canvas id="chart-canvas"></canvas>
@@ -132,51 +143,49 @@
     <!-- Vista Resistencia de Cable -->
     <div class="view" id="view-resistencia">
       <div class="resistance-container">
-        <h2>🔧 Medición de Resistencia de Cable</h2>
+        <h2 data-i18n="resistance.title">🔧 Medición de Resistencia de Cable</h2>
         <div class="resistance-display">
           <div class="resistance-value" id="resistance-value">0.00 Ω</div>
         </div>
         <div class="resistance-details">
           <div class="resistance-box">
-            <h3>Referencia</h3>
+            <h3 data-i18n="resistance.reference">Referencia</h3>
             <div class="resistance-metric">
-              <span class="metric-label">Voltaje:</span>
+              <span class="metric-label" data-i18n="resistance.voltage">Voltaje:</span>
               <span class="metric-value" id="ref-voltage">0.000 V</span>
             </div>
             <div class="resistance-metric">
-              <span class="metric-label">Corriente:</span>
+              <span class="metric-label" data-i18n="resistance.current">Corriente:</span>
               <span class="metric-value" id="ref-current">0.000 A</span>
             </div>
           </div>
           <div class="resistance-box">
-            <h3>Tiempo Real</h3>
+            <h3 data-i18n="resistance.realtime">Tiempo Real</h3>
             <div class="resistance-metric">
-              <span class="metric-label">Voltaje:</span>
+              <span class="metric-label" data-i18n="resistance.voltage">Voltaje:</span>
               <span class="metric-value" id="real-voltage">0.000 V</span>
             </div>
             <div class="resistance-metric">
-              <span class="metric-label">Corriente:</span>
+              <span class="metric-label" data-i18n="resistance.current">Corriente:</span>
               <span class="metric-value" id="real-current">0.000 A</span>
             </div>
           </div>
         </div>
-        <button class="btn btn-primary" id="btn-capturar-ref">📸 Capturar Referencia</button>
+        <button class="btn btn-primary" id="btn-capturar-ref" data-i18n="resistance.capture">📸 Capturar Referencia</button>
       </div>
     </div>
 
     <!-- Vista Protocolos -->
     <div class="view" id="view-protocolos">
       <div class="protocolos-container">
-        <h2>📡 Detección de Protocolos de Carga</h2>
+        <h2 data-i18n="protocols.title">📡 Detección de Protocolos de Carga</h2>
         <div class="protocolo-actual">
-          <h3>Protocolo Detectado</h3>
+          <h3 data-i18n="protocols.detected.title">Protocolo Detectado</h3>
           <div class="protocolo-badge" id="protocolo-badge">-</div>
         </div>
         <div class="protocolos-lista">
-          <h3>Protocolos Soportados</h3>
-          <div class="protocolos-grid" id="protocolos-grid">
-            <!-- Se llena dinámicamente -->
-          </div>
+          <h3 data-i18n="protocols.supported.title">Protocolos Soportados</h3>
+          <div class="protocolos-grid" id="protocolos-grid"></div>
         </div>
       </div>
     </div>
@@ -184,41 +193,41 @@
     <!-- Vista Reparación -->
     <div class="view" id="view-reparacion">
       <div class="reparacion-container">
-        <h2>🛠️ Diagnóstico de Circuitos de Carga</h2>
+        <h2 data-i18n="repair.title">🛠️ Diagnóstico de Circuitos de Carga</h2>
 
         <div class="diagnostico-grid">
           <div class="diagnostico-card">
-            <h3>📊 Análisis de Estabilidad</h3>
+            <h3 data-i18n="repair.stability.title">📊 Análisis de Estabilidad</h3>
             <div class="metric">
-              <span>Variación Voltaje:</span>
+              <span data-i18n="repair.stability.varVoltage">Variación Voltaje:</span>
               <span id="var-voltage">0.00%</span>
             </div>
             <div class="metric">
-              <span>Variación Corriente:</span>
+              <span data-i18n="repair.stability.varCurrent">Variación Corriente:</span>
               <span id="var-current">0.00%</span>
             </div>
             <div class="status-indicator" id="status-estabilidad">
               <span class="status-dot"></span>
-              <span>Analizando...</span>
+              <span data-i18n="repair.stability.analyzing">Analizando...</span>
             </div>
           </div>
 
           <div class="diagnostico-card">
-            <h3>🔍 Detección de Fallas</h3>
+            <h3 data-i18n="repair.faults.title">🔍 Detección de Fallas</h3>
             <ul class="fallas-lista" id="fallas-lista">
-              <li>✓ Sin fallas detectadas</li>
+              <li data-i18n="repair.faults.none">✓ Sin fallas detectadas</li>
             </ul>
           </div>
 
           <div class="diagnostico-card">
-            <h3>💡 Recomendaciones</h3>
+            <h3 data-i18n="repair.recommendations.title">💡 Recomendaciones</h3>
             <ul class="recomendaciones-lista" id="recomendaciones-lista">
-              <li>Conecte un dispositivo para iniciar el análisis</li>
+              <li data-i18n="repair.recommendations.connect">Conecte un dispositivo para iniciar el análisis</li>
             </ul>
           </div>
 
           <div class="diagnostico-card">
-            <h3>📈 Histórico</h3>
+            <h3 data-i18n="repair.history.title">📈 Histórico</h3>
             <canvas id="chart-historico"></canvas>
           </div>
         </div>

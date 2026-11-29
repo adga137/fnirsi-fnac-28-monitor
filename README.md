@@ -229,14 +229,16 @@ Download the installer for your operating system from the [releases page](https:
 
 ```
 fnirsi-fnac28-app/
-├── main.js              # Electron main process
-├── preload.js           # Secure bridge between main and renderer
-├── renderer.js          # Interface logic
-├── index.html           # HTML interface
-├── styles.css           # Styles and themes
-├── package.json         # Dependencies and scripts
-├── LICENSE              # GPLv3 license
-└── README.md            # This file
+├── locales/
+│   ├── es.json       ← Spanish (default)
+│   ├── en.json       ← English
+│   └── pt-BR.json    ← Portuguese (Brazil)
+├── i18n.js           ← Translation module
+├── main.js           ← Unchanged
+├── renderer.js       ← Modified (dynamic text only)
+├── index.html        ← Modified (data-i18n attributes + select element)
+├── styles.css        ← Added styles for the selector
+└── package.json      ← Unchanged
 ```
 
 #### Requirements
